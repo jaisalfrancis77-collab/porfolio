@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jaisal Francis</title>
+<style>
+  :root{
+    --bg1:#0d0b1f;
+    --bg2:#1a1033;
+    --accent:#ff6ec7;
+    --accent2:#7c5cff;
+    --accent3:#5ce1e6;
+    --text:#f5f3ff;
+    --muted:#a89fc9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(124,92,255,0.35), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(255,110,199,0.25), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(92,225,230,0.18), transparent 50%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    font-family:'Poppins','Segoe UI',system-ui,sans-serif;
+    display:flex;
+    justify-content:center;
+    padding:56px 16px;
+    overflow-x:hidden;
+  }
+  .page{
+    width:100%;
+    max-width:430px;
+    text-align:center;
+    position:relative;
+    z-index:1;
+  }
+  .avatar-wrap{
+    position:relative;
+    width:112px;
+    height:112px;
+    margin:0 auto 22px;
+  }
+  .avatar-ring{
+    position:absolute;
+    inset:-6px;
+    border-radius:50%;
+    background:conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+    animation:spin 6s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .avatar{
+    position:absolute;
+    inset:4px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#241a45,#3a2a66);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:1px;
+  }
+  h1{
+    font-size:26px;
+    margin:0 0 8px;
+    font-weight:800;
+    background:linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    background-size:200% auto;
+    animation:shine 5s linear infinite;
+  }
+  @keyframes shine{
+    to{background-position:200% center;}
+  }
+  p.bio{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.55;
+    margin:0 0 32px;
+    padding:0 8px;
+  }
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  a.link{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;
+    padding:16px 20px;
+    color:var(--text);
+    text-decoration:none;
+    font-size:15.5px;
+    font-weight:600;
+    overflow:hidden;
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  a.link::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity:0;
+    transition:opacity .25s ease;
+    z-index:-1;
+  }
+  a.link:hover{
+    transform:translateY(-3px) scale(1.015);
+    border-color:transparent;
+    box-shadow:0 10px 30px rgba(124,92,255,0.35);
+  }
+  a.link:hover::before{
+    opacity:0.18;
+  }
+  .icon{
+    width:32px;
+    height:32px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:rgba(255,255,255,0.08);
+  }
+  .icon svg{width:17px;height:17px;}
+  .arrow{
+    margin-left:auto;
+    color:var(--muted);
+    font-size:18px;
+    transition:transform .2s ease;
+  }
+  a.link:hover .arrow{
+    transform:translateX(4px);
+    color:#fff;
+  }
+  footer{
+    margin-top:40px;
+    color:#5e577f;
+    font-size:12px;
+    letter-spacing:.3px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar">JF</div>
+    </div>
+    <h1>Jaisal Francis</h1>
+    <p class="bio">✨ Building things, breaking things, learning along the way 🚀</p>
+
+    <div class="links">
+      <a class="link" href="https://github.com/jaisalfrancis77-collab" target="_blank">
+        <span class="icon">
+          <svg viewBox="0 0 16 16" fill="#fff"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.87.88 2.33.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </span>
+        GitHub
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/jaisal_x7" target="_blank">
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg>
+        </span>
+        Instagram
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://www.linkedin.com/in/jaisal-francis-33b1a4281" target="_blank">
+        <span class="icon">
+          <svg viewBox="0 0 16 16" fill="#fff"><path d="M14.8 0H1.2C.5 0 0 .5 0 1.2v13.6c0 .7.5 1.2 1.2 1.2h13.6c.7 0 1.2-.5 1.2-1.2V1.2c0-.7-.5-1.2-1.2-1.2zM4.8 13.6H2.4V6h2.4v7.6zM3.6 4.9c-.8 0-1.4-.6-1.4-1.4S2.8 2.1 3.6 2.1s1.4.6 1.4 1.4-.6 1.4-1.4 1.4zm10 8.7h-2.4V9.9c0-.9 0-2-1.2-2s-1.4 1-1.4 2v3.7H6.2V6h2.3v1c.3-.6 1.1-1.2 2.3-1.2 2.4 0 2.9 1.6 2.9 3.7v4.1z"/></svg>
+        </span>
+        LinkedIn
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <footer>made with care ✦</footer>
+  </div>
+</body>
+</html>
