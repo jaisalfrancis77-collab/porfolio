@@ -41,6 +41,7 @@ body{
   width:100%;
   max-width:650px;
   text-align:center;
+  position:relative;
 }
 
 /* Avatar */
@@ -50,6 +51,7 @@ body{
   width:130px;
   height:130px;
   margin:0 auto 25px;
+  cursor:pointer;
 }
 
 .avatar-ring{
@@ -82,6 +84,11 @@ body{
   color:#fff;
   font-size:42px;
   font-weight:800;
+  transition:.2s;
+}
+
+.avatar-wrap:hover .avatar{
+  transform:scale(1.07) rotate(-4deg);
 }
 
 /* Heading */
@@ -110,8 +117,36 @@ h1{
 .bio{
   color:var(--muted);
   font-size:16px;
-  margin-bottom:35px;
+  margin-bottom:20px;
   line-height:1.6;
+}
+
+/* Who are you button */
+
+.whoami-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:30px;
+  padding:10px 20px;
+  border-radius:999px;
+  border:1px dashed rgba(255,255,255,.35);
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.whoami-btn:hover{
+  background:rgba(255,255,255,.12);
+  transform:translateY(-2px) rotate(-1deg);
+  border-color:var(--accent3);
+}
+
+.whoami-btn:active{
+  transform:scale(.95);
 }
 
 /* Links */
@@ -168,6 +203,123 @@ footer{
   margin-top:40px;
   color:#756d98;
   font-size:14px;
+}
+
+/* ===== Meme Cat Popup ===== */
+
+.cat-fab{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border:none;
+  font-size:28px;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(124,92,255,.5);
+  z-index:60;
+  animation:catfloat 2.5s ease-in-out infinite;
+}
+
+@keyframes catfloat{
+  0%,100%{ transform:translateY(0) rotate(0deg); }
+  50%{ transform:translateY(-8px) rotate(8deg); }
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(8,6,20,.75);
+  backdrop-filter:blur(4px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:80;
+  padding:20px;
+}
+
+.overlay.show{
+  display:flex;
+}
+
+.modal{
+  position:relative;
+  background:linear-gradient(160deg,#241a45,#1a1033);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:24px;
+  padding:30px 26px;
+  max-width:340px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  animation:pop .35s cubic-bezier(.34,1.56,.64,1);
+}
+
+@keyframes pop{
+  0%{ transform:scale(.4) rotate(-8deg); opacity:0; }
+  100%{ transform:scale(1) rotate(0deg); opacity:1; }
+}
+
+.modal-close{
+  position:absolute;
+  top:10px;
+  right:14px;
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-size:22px;
+  cursor:pointer;
+}
+
+.modal-close:hover{
+  color:#fff;
+}
+
+.cat-art{
+  font-size:64px;
+  margin-bottom:10px;
+  display:inline-block;
+  animation:wiggle 1.2s ease-in-out infinite;
+}
+
+@keyframes wiggle{
+  0%,100%{ transform:rotate(-6deg); }
+  50%{ transform:rotate(6deg); }
+}
+
+.modal h2{
+  font-size:22px;
+  margin-bottom:8px;
+  color:#fff;
+}
+
+.modal p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+.modal-btn{
+  border:none;
+  padding:10px 22px;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  color:#1a1033;
+  font-weight:700;
+  cursor:pointer;
+  font-size:14px;
+}
+
+.modal-btn:hover{
+  filter:brightness(1.08);
+}
+
+/* who-am-i modal text variant */
+.modal.whoami .cat-art{
+  font-size:54px;
 }
 
 /* Mobile */
@@ -244,7 +396,7 @@ footer{
 
 <div class="page">
 
-  <div class="avatar-wrap">
+  <div class="avatar-wrap" id="avatarBtn" title="psst, click me">
     <div class="avatar-ring"></div>
     <div class="avatar">JF</div>
   </div>
@@ -254,6 +406,8 @@ footer{
   <p class="bio">
     ✨ Building things, breaking things, learning along the way 🚀
   </p>
+
+  <button class="whoami-btn" id="whoamiBtn">🤔 Who even are you?</button>
 
   <div class="links">
 
@@ -307,10 +461,101 @@ footer{
   </div>
 
   <footer>
-    made with care ✦
+    made with care ✦ (and mild chaos)
   </footer>
 
 </div>
+
+<!-- Floating meme cat button -->
+<button class="cat-fab" id="catFab" title="click the cat">🐱</button>
+
+<!-- Meme cat popup -->
+<div class="overlay" id="catOverlay">
+  <div class="modal" id="catModal">
+    <button class="modal-close" id="catClose">✕</button>
+    <div class="cat-art" id="catEmoji">🐱</div>
+    <h2 id="catTitle">meow??</h2>
+    <p id="catText">you clicked the cat. there is no going back now.</p>
+    <button class="modal-btn" id="catAgain">pet again</button>
+  </div>
+</div>
+
+<!-- Who are you popup -->
+<div class="overlay" id="whoOverlay">
+  <div class="modal whoami" id="whoModal">
+    <button class="modal-close" id="whoClose">✕</button>
+    <div class="cat-art">🕵️‍♂️</div>
+    <h2>Who am I??</h2>
+    <p id="whoText">loading identity...</p>
+    <button class="modal-btn" id="whoAgain">ask again</button>
+  </div>
+</div>
+
+<script>
+// ---- Meme cat popup ----
+const catLines = [
+  { emoji:"🐱", title:"meow??", text:"You clicked the cat. There is no going back now." },
+  { emoji:"😼", title:"smug cat noises", text:"Yes, you found the secret feature. Yes, it is just a cat. No, I will not apologize." },
+  { emoji:"🙀", title:"OH-", text:"The cat is shook. The cat did not expect to be clicked again." },
+  { emoji:"😹", title:"hehehe", text:"This cat thinks your life choices are very funny right now." },
+  { emoji:"🐈‍⬛", title:"mysterious cat appears", text:"Legend says this cat guards Jaisal's secrets. It is not telling you anything." },
+  { emoji:"😻", title:"heart eyes", text:"The cat approves of you visiting this site. 10/10 vibes." }
+];
+
+const catFab = document.getElementById('catFab');
+const catOverlay = document.getElementById('catOverlay');
+const catClose = document.getElementById('catClose');
+const catAgain = document.getElementById('catAgain');
+const catEmoji = document.getElementById('catEmoji');
+const catTitle = document.getElementById('catTitle');
+const catText = document.getElementById('catText');
+
+function showRandomCat(){
+  const pick = catLines[Math.floor(Math.random() * catLines.length)];
+  catEmoji.textContent = pick.emoji;
+  catTitle.textContent = pick.title;
+  catText.textContent = pick.text;
+  catOverlay.classList.add('show');
+}
+
+catFab.addEventListener('click', showRandomCat);
+catAgain.addEventListener('click', showRandomCat);
+catClose.addEventListener('click', () => catOverlay.classList.remove('show'));
+catOverlay.addEventListener('click', (e) => {
+  if(e.target === catOverlay) catOverlay.classList.remove('show');
+});
+
+// ---- "Who are you" popup ----
+const whoLines = [
+  "I'm Jaisal Francis — professional thing-builder, part-time thing-breaker, full-time learner.",
+  "Just a human who codes, scrolls memes, and occasionally ships something cool.",
+  "A developer-in-progress, fueled by curiosity and probably too much coffee ☕.",
+  "Someone who believes in 'break it, fix it, learn it' as a personality trait.",
+  "The person behind this glowing website. Yes, the gradients were intentional.",
+  "Jaisal. Builder of things. Breaker of things. Occasional cat-button clicker."
+];
+
+const whoamiBtn = document.getElementById('whoamiBtn');
+const whoOverlay = document.getElementById('whoOverlay');
+const whoClose = document.getElementById('whoClose');
+const whoAgain = document.getElementById('whoAgain');
+const whoText = document.getElementById('whoText');
+const avatarBtn = document.getElementById('avatarBtn');
+
+function showWho(){
+  const pick = whoLines[Math.floor(Math.random() * whoLines.length)];
+  whoText.textContent = pick;
+  whoOverlay.classList.add('show');
+}
+
+whoamiBtn.addEventListener('click', showWho);
+avatarBtn.addEventListener('click', showWho);
+whoAgain.addEventListener('click', showWho);
+whoClose.addEventListener('click', () => whoOverlay.classList.remove('show'));
+whoOverlay.addEventListener('click', (e) => {
+  if(e.target === whoOverlay) whoOverlay.classList.remove('show');
+});
+</script>
 
 </body>
 </html>
