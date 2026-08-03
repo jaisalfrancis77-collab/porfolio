@@ -4,557 +4,489 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jaisal Francis</title>
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg1:#0d0b1f;
-  --bg2:#1a1033;
-  --accent:#ff6ec7;
-  --accent2:#7c5cff;
-  --accent3:#5ce1e6;
-  --text:#f5f3ff;
-  --muted:#a89fc9;
-}
-
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
-body{
-  min-height:100vh;
-  font-family:'Poppins','Segoe UI',sans-serif;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(124,92,255,.35), transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(255,110,199,.25), transparent 45%),
-    radial-gradient(circle at 50% 90%, rgba(92,225,230,.18), transparent 50%),
-    linear-gradient(180deg,var(--bg1),var(--bg2));
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-  padding:40px 18px;
-  overflow-x:hidden;
-}
-
-.page{
-  width:100%;
-  max-width:650px;
-  text-align:center;
-  position:relative;
-}
-
-/* Avatar */
-
-.avatar-wrap{
-  position:relative;
-  width:130px;
-  height:130px;
-  margin:0 auto 25px;
-  cursor:pointer;
-}
-
-.avatar-ring{
-  position:absolute;
-  inset:-6px;
-  border-radius:50%;
-  background:conic-gradient(
-    var(--accent),
-    var(--accent2),
-    var(--accent3),
-    var(--accent)
-  );
-  animation:spin 6s linear infinite;
-}
-
-@keyframes spin{
-  to{
-    transform:rotate(360deg);
+  :root{
+    --bg-0:#08080d;
+    --bg-1:#0d0d16;
+    --surface:rgba(255,255,255,0.035);
+    --surface-hover:rgba(255,255,255,0.065);
+    --border:rgba(255,255,255,0.08);
+    --border-hover:rgba(255,255,255,0.16);
+    --text:#f1f1f4;
+    --muted:#8d8da3;
+    --muted-dim:#5f5f74;
+    --accent-a:#6EE7D8;
+    --accent-b:#B18CF5;
+    --disabled:#3a3a48;
   }
-}
 
-.avatar{
-  position:absolute;
-  inset:5px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#241a45,#3a2a66);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  color:#fff;
-  font-size:42px;
-  font-weight:800;
-  transition:.2s;
-}
+  *{box-sizing:border-box;}
 
-.avatar-wrap:hover .avatar{
-  transform:scale(1.07) rotate(-4deg);
-}
-
-/* Heading */
-
-h1{
-  font-size:34px;
-  margin-bottom:10px;
-  background:linear-gradient(
-    90deg,
-    var(--accent),
-    var(--accent2),
-    var(--accent3)
-  );
-  background-size:200%;
-  -webkit-background-clip:text;
-  color:transparent;
-  animation:shine 6s linear infinite;
-}
-
-@keyframes shine{
-  to{
-    background-position:200% center;
+  html,body{
+    margin:0;
+    padding:0;
+    background:var(--bg-0);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
   }
-}
-
-.bio{
-  color:var(--muted);
-  font-size:16px;
-  margin-bottom:20px;
-  line-height:1.6;
-}
-
-/* Who are you button */
-
-.whoami-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  margin-bottom:30px;
-  padding:10px 20px;
-  border-radius:999px;
-  border:1px dashed rgba(255,255,255,.35);
-  background:rgba(255,255,255,.05);
-  color:var(--text);
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.whoami-btn:hover{
-  background:rgba(255,255,255,.12);
-  transform:translateY(-2px) rotate(-1deg);
-  border-color:var(--accent3);
-}
-
-.whoami-btn:active{
-  transform:scale(.95);
-}
-
-/* Links */
-
-.links{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-
-.link{
-  text-decoration:none;
-  color:var(--text);
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:20px 22px;
-  background:rgba(255,255,255,.06);
-  backdrop-filter:blur(12px);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:20px;
-  transition:.3s;
-}
-
-.link:hover{
-  transform:translateY(-4px);
-  box-shadow:0 10px 30px rgba(124,92,255,.35);
-}
-
-.icon{
-  width:42px;
-  height:42px;
-  border-radius:12px;
-  background:rgba(255,255,255,.08);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-shrink:0;
-}
-
-.icon svg{
-  width:22px;
-  height:22px;
-  display:block;
-}
-
-.arrow{
-  margin-left:auto;
-  font-size:22px;
-  color:var(--muted);
-}
-
-footer{
-  margin-top:40px;
-  color:#756d98;
-  font-size:14px;
-}
-
-/* ===== Meme Cat Popup ===== */
-
-.cat-fab{
-  position:fixed;
-  bottom:22px;
-  right:22px;
-  width:60px;
-  height:60px;
-  border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  border:none;
-  font-size:28px;
-  cursor:pointer;
-  box-shadow:0 8px 24px rgba(124,92,255,.5);
-  z-index:60;
-  animation:catfloat 2.5s ease-in-out infinite;
-}
-
-@keyframes catfloat{
-  0%,100%{ transform:translateY(0) rotate(0deg); }
-  50%{ transform:translateY(-8px) rotate(8deg); }
-}
-
-.overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(8,6,20,.75);
-  backdrop-filter:blur(4px);
-  display:none;
-  justify-content:center;
-  align-items:center;
-  z-index:80;
-  padding:20px;
-}
-
-.overlay.show{
-  display:flex;
-}
-
-.modal{
-  position:relative;
-  background:linear-gradient(160deg,#241a45,#1a1033);
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:24px;
-  padding:30px 26px;
-  max-width:340px;
-  width:100%;
-  text-align:center;
-  box-shadow:0 20px 60px rgba(0,0,0,.5);
-  animation:pop .35s cubic-bezier(.34,1.56,.64,1);
-}
-
-@keyframes pop{
-  0%{ transform:scale(.4) rotate(-8deg); opacity:0; }
-  100%{ transform:scale(1) rotate(0deg); opacity:1; }
-}
-
-.modal-close{
-  position:absolute;
-  top:10px;
-  right:14px;
-  background:none;
-  border:none;
-  color:var(--muted);
-  font-size:22px;
-  cursor:pointer;
-}
-
-.modal-close:hover{
-  color:#fff;
-}
-
-.cat-art{
-  font-size:64px;
-  margin-bottom:10px;
-  display:inline-block;
-  animation:wiggle 1.2s ease-in-out infinite;
-}
-
-@keyframes wiggle{
-  0%,100%{ transform:rotate(-6deg); }
-  50%{ transform:rotate(6deg); }
-}
-
-.modal h2{
-  font-size:22px;
-  margin-bottom:8px;
-  color:#fff;
-}
-
-.modal p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.5;
-  margin-bottom:18px;
-}
-
-.modal-btn{
-  border:none;
-  padding:10px 22px;
-  border-radius:999px;
-  background:linear-gradient(90deg,var(--accent),var(--accent3));
-  color:#1a1033;
-  font-weight:700;
-  cursor:pointer;
-  font-size:14px;
-}
-
-.modal-btn:hover{
-  filter:brightness(1.08);
-}
-
-/* who-am-i modal text variant */
-.modal.whoami .cat-art{
-  font-size:54px;
-}
-
-/* Mobile */
-
-@media(max-width:768px){
 
   body{
-    padding:25px 14px;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:64px 20px 40px;
+    position:relative;
+    overflow-x:hidden;
   }
 
+  /* ambient background glow */
+  body::before{
+    content:"";
+    position:fixed;
+    top:-20%;
+    left:50%;
+    transform:translateX(-50%);
+    width:900px;
+    height:700px;
+    background:radial-gradient(ellipse at center, rgba(110,231,216,0.10) 0%, rgba(177,140,245,0.07) 35%, transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* faint grid texture, like a PCB substrate */
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(ellipse 700px 500px at 50% 0%, black 0%, transparent 70%);
+    mask-image:radial-gradient(ellipse 700px 500px at 50% 0%, black 0%, transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .page{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:440px;
+  }
+
+  /* ---------- header ---------- */
   .avatar-wrap{
-    width:150px;
-    height:150px;
+    display:flex;
+    justify-content:center;
+    margin-bottom:28px;
   }
-
   .avatar{
-    font-size:48px;
+    position:relative;
+    width:96px;
+    height:96px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:var(--bg-1);
+  }
+  .avatar::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    padding:1.5px;
+    background:conic-gradient(from 210deg, var(--accent-a), var(--accent-b), var(--accent-a));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    animation:spin 7s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .avatar-inner{
+    position:relative;
+    width:88px;
+    height:88px;
+    border-radius:50%;
+    background:linear-gradient(155deg,#14141f,#0a0a12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:0.5px;
+    color:var(--text);
+  }
+  .status-dot{
+    position:absolute;
+    bottom:2px;
+    right:2px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--accent-a);
+    border:3px solid var(--bg-0);
+    box-shadow:0 0 8px rgba(110,231,216,0.7);
   }
 
   h1{
-    font-size:36px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;
+    font-weight:700;
+    text-align:center;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  h1 .last{
+    background:linear-gradient(100deg, var(--accent-a), var(--accent-b));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
   }
 
-  .bio{
-    font-size:17px;
+  .tagline{
+    text-align:center;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.5;
+    margin:0 auto 26px;
+    max-width:320px;
   }
 
-  .link{
-    padding:22px;
-    font-size:18px;
+  /* ---------- bio toggle ---------- */
+  .bio-toggle-wrap{
+    display:flex;
+    justify-content:center;
+    margin-bottom:14px;
   }
-}
+  .bio-toggle{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13.5px;
+    color:var(--text);
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:10px 20px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:background .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .bio-toggle:hover{
+    background:var(--surface-hover);
+    border-color:var(--border-hover);
+  }
+  .bio-toggle:active{ transform:scale(0.98); }
+  .bio-toggle svg{
+    width:13px; height:13px;
+    transition:transform .25s ease;
+  }
+  .bio-toggle.open svg{ transform:rotate(180deg); }
 
-/* Small Phones */
-
-@media(max-width:480px){
-
-  .avatar-wrap{
-    width:165px;
-    height:165px;
+  .bio-panel{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .35s ease, margin .35s ease, opacity .3s ease;
+    opacity:0;
+    margin-bottom:0;
+  }
+  .bio-panel.open{
+    max-height:200px;
+    opacity:1;
+    margin-bottom:26px;
+  }
+  .bio-panel-inner{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 18px;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--muted);
+  }
+  .bio-panel-inner strong{ color:var(--text); font-weight:500; }
+  .bio-panel-inner .mono{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--accent-a);
+    letter-spacing:0.02em;
   }
 
-  .avatar{
-    font-size:52px;
+  /* ---------- links with circuit trace ---------- */
+  .links{
+    position:relative;
+    margin-top:8px;
+  }
+  .trace-svg{
+    position:absolute;
+    left:34px;
+    top:0;
+    height:100%;
+    width:2px;
+    z-index:0;
+  }
+  .trace-line{
+    stroke:url(#traceGrad);
+    stroke-width:2;
+    fill:none;
+    stroke-dasharray:6 8;
+    animation:flow 1.6s linear infinite;
+  }
+  @keyframes flow{ to{ stroke-dashoffset:-28; } }
+
+  .link-card{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    text-decoration:none;
+    color:inherit;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    transition:background .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .link-card:hover{
+    background:var(--surface-hover);
+    border-color:var(--border-hover);
+    transform:translateX(2px);
+  }
+  .link-card:active{ transform:translateX(2px) scale(0.995); }
+
+  .icon-node{
+    position:relative;
+    width:40px;
+    height:40px;
+    min-width:40px;
+    border-radius:11px;
+    background:linear-gradient(155deg, rgba(255,255,255,0.055), rgba(255,255,255,0.01));
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:
+      0 10px 20px -6px rgba(0,0,0,0.65),
+      0 4px 10px -2px rgba(11,20,48,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    transition:box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .icon-node svg{ width:18px; height:18px; stroke:none; fill:var(--text); }
+
+  .icon-node.email svg{
+    fill:none;
+    stroke:var(--text);
+    stroke-width:1.8;
+    stroke-linecap:round;
   }
 
-  h1{
-    font-size:38px;
+  .link-card:hover .icon-node{
+    border-color:var(--border-hover);
+    transform:translateY(-1px);
+    box-shadow:
+      0 14px 26px -6px rgba(0,0,0,0.7),
+      0 6px 14px -2px rgba(16,32,90,0.65),
+      inset 0 1px 0 rgba(255,255,255,0.07);
   }
 
-  .bio{
-    font-size:18px;
+  .link-text{ flex:1; min-width:0; }
+  .link-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    margin-bottom:2px;
+  }
+  .link-sub{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--muted);
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .link-arrow{
+    color:var(--muted);
+    transition:transform .2s ease, color .2s ease;
+  }
+  .link-card:hover .link-arrow{
+    transform:translateX(3px);
+    color:var(--accent-a);
   }
 
-  .link{
-    padding:24px;
-    font-size:19px;
+  .link-card.disabled{
+    cursor:default;
+    opacity:0.5;
+  }
+  .link-card.disabled .icon-node{ filter:grayscale(0.6); }
+  .link-card.disabled:hover{
+    background:var(--surface);
+    border-color:var(--border);
+    transform:none;
+  }
+  .link-card.disabled .link-sub{ color:var(--muted-dim); }
+  .soon-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--muted-dim);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:3px 7px;
+    white-space:nowrap;
   }
 
-  .icon{
-    width:46px;
-    height:46px;
+  footer{
+    text-align:center;
+    margin-top:30px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--muted-dim);
+    letter-spacing:0.02em;
   }
 
-  .icon svg{
-    width:24px;
-    height:24px;
+  @media (prefers-reduced-motion: reduce){
+    .avatar::before{ animation:none; }
+    .trace-line{ animation:none; }
+    *{ transition-duration:0.01ms !important; }
   }
-}
+
+  @media (max-width:380px){
+    h1{ font-size:26px; }
+    .link-card{ padding:14px 14px; gap:12px; }
+    .icon-node{ width:36px; height:36px; }
+  }
 </style>
 </head>
-
 <body>
-
 <div class="page">
 
-  <div class="avatar-wrap" id="avatarBtn" title="psst, click me">
-    <div class="avatar-ring"></div>
-    <div class="avatar">JF</div>
+  <div class="avatar-wrap">
+    <div class="avatar">
+      <div class="avatar-inner">JF</div>
+      <div class="status-dot"></div>
+    </div>
   </div>
 
-  <h1>Jaisal Francis</h1>
+  <h1>Jaisal <span class="last">Francis</span></h1>
+  <p class="tagline">Building things, breaking things, learning along the way.</p>
 
-  <p class="bio">
-    ✨ Building things, breaking things, learning along the way 🚀
-  </p>
+  <div class="bio-toggle-wrap">
+    <button class="bio-toggle" id="bioToggle">
+      Who even are you?
+      <svg viewBox="0 0 12 8" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </div>
 
-  <button class="whoami-btn" id="whoamiBtn">🤔 Who even are you?</button>
+  <div class="bio-panel" id="bioPanel">
+    <div class="bio-panel-inner">
+      <strong>BCA student</strong> at Kristu Jyoti College of Management &amp; Technology, Kerala. Active member of <strong>Inovus Labs IEDC</strong> — I build web apps, tinker with IoT, and mentor school students in code.
+      <br><br>
+      <span class="mono">Kerala, India</span>
+    </div>
+  </div>
 
   <div class="links">
+    <svg class="trace-svg" id="traceSvg" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="traceGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6EE7D8"/>
+          <stop offset="100%" stop-color="#B18CF5"/>
+        </linearGradient>
+      </defs>
+      <line class="trace-line" x1="1" y1="0" x2="1" y2="100%"/>
+    </svg>
 
-    <!-- GitHub -->
-    <a class="link"
-       href="https://github.com/jaisalfrancis77-collab"
-       target="_blank">
-
-      <span class="icon">
-        <svg viewBox="0 0 16 16" fill="#fff">
-          <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.87.88 2.33.67.07-.52.28-.88.51-1.08-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.11 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.91.08 2.11.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-        </svg>
+    <a class="link-card" href="https://github.com/jaisalfrancis77-collab" target="_blank" rel="noopener">
+      <div class="icon-node github">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.21-3.37-1.21-.46-1.19-1.11-1.51-1.11-1.51-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.95.68 1.92 0 1.39-.01 2.51-.01 2.85 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">GitHub</div>
+        <div class="link-sub">jaisalfrancis77-collab</div>
+      </div>
+      <span class="link-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </span>
-
-      GitHub
-      <span class="arrow">→</span>
     </a>
 
-    <!-- Instagram -->
-    <a class="link"
-       href="https://www.instagram.com/jaisal_x7"
-       target="_blank">
-
-      <span class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-          <circle cx="12" cy="12" r="4"></circle>
-          <circle cx="17.5" cy="6.5" r="1"></circle>
-        </svg>
+    <a class="link-card" href="https://linkedin.com/in/jaisal-francis-33b1a4281" target="_blank" rel="noopener">
+      <div class="icon-node linkedin">
+        <svg viewBox="0 0 24 24"><path d="M6.94 6.5a1.94 1.94 0 1 1 0-3.88 1.94 1.94 0 0 1 0 3.88zM4.5 8.75h4.88V21H4.5V8.75zM13.5 8.75h4.67v1.68h.07c.65-1.14 2.24-2.34 4.6-2.34 4.92 0 5.83 3 5.83 6.9V21h-4.88v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21H13.5V8.75z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">LinkedIn</div>
+        <div class="link-sub">jaisal-francis</div>
+      </div>
+      <span class="link-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </span>
-
-      Instagram
-      <span class="arrow">→</span>
     </a>
 
-    <!-- LinkedIn -->
-    <a class="link"
-       href="https://www.linkedin.com/in/jaisal-francis-33b1a4281"
-       target="_blank">
-
-      <span class="icon">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="#fff">
-          <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.79A53.79 53.79 0 0 1 53.79 0a53.79 53.79 0 0 1 53.79 53.79c0 29.71-24.1 54.31-53.79 54.31zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.7-48.3 87.88-48.3 94 0 111.3 61.9 111.3 142.3V448z"/>
-        </svg>
+    <a class="link-card" href="mailto:jaisalfrancis77@gmail.com">
+      <div class="icon-node email">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3V6z" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">Email</div>
+        <div class="link-sub">jaisalfrancis77@gmail.com</div>
+      </div>
+      <span class="link-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </span>
-
-      LinkedIn
-      <span class="arrow">→</span>
     </a>
 
+    <a class="link-card" href="https://www.instagram.com/jaisal_x7/" target="_blank" rel="noopener">
+      <div class="icon-node instagram">
+        <svg viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.6c-2.03 0-2.28.01-3.08.05-.79.04-1.33.16-1.8.35-.49.19-.9.45-1.31.86-.41.41-.67.82-.86 1.31-.19.47-.31 1.01-.35 1.8-.04.8-.05 1.05-.05 3.08s.01 2.28.05 3.08c.04.79.16 1.33.35 1.8.19.49.45.9.86 1.31.41.41.82.67 1.31.86.47.19 1.01.31 1.8.35.8.04 1.05.05 3.08.05s2.28-.01 3.08-.05c.79-.04 1.33-.16 1.8-.35.49-.19.9-.45 1.31-.86.41-.41.67-.82.86-1.31.19-.47.31-1.01.35-1.8.04-.8.05-1.05.05-3.08s-.01-2.28-.05-3.08c-.04-.79-.16-1.33-.35-1.8-.19-.49-.45-.9-.86-1.31-.41-.41-.82-.67-1.31-.86-.47-.19-1.01-.31-1.8-.35-.8-.04-1.05-.05-3.08-.05zm0 1.44c1.99 0 2.23.01 3.01.04.73.03 1.12.15 1.38.25.35.14.6.3.86.56.26.26.42.51.56.86.1.26.22.65.25 1.38.03.78.04 1.02.04 3.01s-.01 2.23-.04 3.01c-.03.73-.15 1.12-.25 1.38-.14.35-.3.6-.56.86-.26.26-.51.42-.86.56-.26.1-.65.22-1.38.25-.78.03-1.02.04-3.01.04s-2.23-.01-3.01-.04c-.73-.03-1.12-.15-1.38-.25-.35-.14-.6-.3-.86-.56-.26-.26-.42-.51-.56-.86-.1-.26-.22-.65-.25-1.38-.03-.78-.04-1.02-.04-3.01s.01-2.23.04-3.01c.03-.73.15-1.12.25-1.38.14-.35.3-.6.56-.86.26-.26.51-.42.86-.56.26-.1.65-.22 1.38-.25.78-.03 1.02-.04 3.01-.04z"/><path d="M12 8.62a3.38 3.38 0 1 0 0 6.76 3.38 3.38 0 0 0 0-6.76zm0 5.57a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/><circle cx="15.53" cy="8.47" r="0.79"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">Instagram</div>
+        <div class="link-sub">jaisal_x7</div>
+      </div>
+      <span class="link-arrow">
+        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      </span>
+    </a>
   </div>
 
-  <footer>
-    made with care ✦ (and mild chaos)
-  </footer>
+  <footer>Kerala, India · BCA @ Kristu Jyoti</footer>
 
-</div>
-
-<!-- Floating meme cat button -->
-<button class="cat-fab" id="catFab" title="click the cat">🐱</button>
-
-<!-- Meme cat popup -->
-<div class="overlay" id="catOverlay">
-  <div class="modal" id="catModal">
-    <button class="modal-close" id="catClose">✕</button>
-    <div class="cat-art" id="catEmoji">🐱</div>
-    <h2 id="catTitle">meow??</h2>
-    <p id="catText">you clicked the cat. there is no going back now.</p>
-    <button class="modal-btn" id="catAgain">pet again</button>
-  </div>
-</div>
-
-<!-- Who are you popup -->
-<div class="overlay" id="whoOverlay">
-  <div class="modal whoami" id="whoModal">
-    <button class="modal-close" id="whoClose">✕</button>
-    <div class="cat-art">🕵️‍♂️</div>
-    <h2>Who am I??</h2>
-    <p id="whoText">loading identity...</p>
-    <button class="modal-btn" id="whoAgain">ask again</button>
-  </div>
 </div>
 
 <script>
-// ---- Meme cat popup ----
-const catLines = [
-  { emoji:"🐱", title:"meow??", text:"You clicked the cat. There is no going back now." },
-  { emoji:"😼", title:"smug cat noises", text:"Yes, you found the secret feature. Yes, it is just a cat. No, I will not apologize." },
-  { emoji:"🙀", title:"OH-", text:"The cat is shook. The cat did not expect to be clicked again." },
-  { emoji:"😹", title:"hehehe", text:"This cat thinks your life choices are very funny right now." },
-  { emoji:"🐈‍⬛", title:"mysterious cat appears", text:"Legend says this cat guards Jaisal's secrets. It is not telling you anything." },
-  { emoji:"😻", title:"heart eyes", text:"The cat approves of you visiting this site. 10/10 vibes." }
-];
+  const bioToggle = document.getElementById('bioToggle');
+  const bioPanel = document.getElementById('bioPanel');
+  bioToggle.addEventListener('click', () => {
+    const isOpen = bioPanel.classList.toggle('open');
+    bioToggle.classList.toggle('open', isOpen);
+  });
 
-const catFab = document.getElementById('catFab');
-const catOverlay = document.getElementById('catOverlay');
-const catClose = document.getElementById('catClose');
-const catAgain = document.getElementById('catAgain');
-const catEmoji = document.getElementById('catEmoji');
-const catTitle = document.getElementById('catTitle');
-const catText = document.getElementById('catText');
-
-function showRandomCat(){
-  const pick = catLines[Math.floor(Math.random() * catLines.length)];
-  catEmoji.textContent = pick.emoji;
-  catTitle.textContent = pick.title;
-  catText.textContent = pick.text;
-  catOverlay.classList.add('show');
-}
-
-catFab.addEventListener('click', showRandomCat);
-catAgain.addEventListener('click', showRandomCat);
-catClose.addEventListener('click', () => catOverlay.classList.remove('show'));
-catOverlay.addEventListener('click', (e) => {
-  if(e.target === catOverlay) catOverlay.classList.remove('show');
-});
-
-// ---- "Who are you" popup ----
-const whoLines = [
-  "I'm Jaisal Francis — professional thing-builder, part-time thing-breaker, full-time learner.",
-  "Just a human who codes, scrolls memes, and occasionally ships something cool.",
-  "A developer-in-progress, fueled by curiosity and probably too much coffee ☕.",
-  "Someone who believes in 'break it, fix it, learn it' as a personality trait.",
-  "The person behind this glowing website. Yes, the gradients were intentional.",
-  "Jaisal. Builder of things. Breaker of things. Occasional cat-button clicker."
-];
-
-const whoamiBtn = document.getElementById('whoamiBtn');
-const whoOverlay = document.getElementById('whoOverlay');
-const whoClose = document.getElementById('whoClose');
-const whoAgain = document.getElementById('whoAgain');
-const whoText = document.getElementById('whoText');
-const avatarBtn = document.getElementById('avatarBtn');
-
-function showWho(){
-  const pick = whoLines[Math.floor(Math.random() * whoLines.length)];
-  whoText.textContent = pick;
-  whoOverlay.classList.add('show');
-}
-
-whoamiBtn.addEventListener('click', showWho);
-avatarBtn.addEventListener('click', showWho);
-whoAgain.addEventListener('click', showWho);
-whoClose.addEventListener('click', () => whoOverlay.classList.remove('show'));
-whoOverlay.addEventListener('click', (e) => {
-  if(e.target === whoOverlay) whoOverlay.classList.remove('show');
-});
+  // size the circuit trace to span the visible (non-disabled) link cards' icon centers
+  function sizeTrace(){
+    const svg = document.getElementById('traceSvg');
+    const cards = document.querySelectorAll('.link-card');
+    if(!cards.length) return;
+    const linksBox = document.querySelector('.links').getBoundingClientRect();
+    const first = cards[0].querySelector('.icon-node').getBoundingClientRect();
+    const last = cards[cards.length - 1].querySelector('.icon-node').getBoundingClientRect();
+    const top = (first.top + first.height/2) - linksBox.top;
+    const bottom = (last.top + last.height/2) - linksBox.top;
+    svg.style.top = top + 'px';
+    svg.style.height = (bottom - top) + 'px';
+  }
+  window.addEventListener('load', sizeTrace);
+  window.addEventListener('resize', sizeTrace);
+  setTimeout(sizeTrace, 350); // re-run after bio panel/font settle
 </script>
 
 </body>
